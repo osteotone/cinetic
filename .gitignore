@@ -21,3 +21,6 @@ _drafts/
 /*-[0-9][0-9][0-9].png
 /cinetic-studio.zip
 /cinetic-studio.skill
+
+# Studio renderer environment
+/.venv/
