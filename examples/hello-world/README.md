@@ -14,6 +14,10 @@ Open this checkout in Codex and describe what you want. For example, try either 
 
 Codex can change the scene, timing, sound and aspect ratio. The sample renderer alone takes one or two words of up to 24 characters in total. Short Latin words work best with the supplied layout.
 
+## Repeat the greeting from GitHub
+
+Once the [manual workflow](../../.github/workflows/render-greeting.yml) is on your default branch and GitHub Actions is enabled, open **Actions → Render a greeting → Run workflow**. Enter the words and start the run. When it finishes, download **greeting.mp4** under **Artifacts**. The workflow installs the dependencies on a fresh runner and checks the resulting movie. Inputs and artifacts on public repositories can be public.
+
 ## Render locally
 
 From the root of a Linux checkout with symlink support, use Python 3.12 and FFmpeg with ffprobe and libx264. On Ubuntu, install any missing system packages first.

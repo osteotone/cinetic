@@ -1,0 +1,44 @@
+name: Render a greeting
+
+on:
+  workflow_dispatch:
+    inputs:
+      greeting:
+        description: One or two words, up to 24 characters
+        default: Hello World
+        type: string
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: requirements-studio.txt
+      - name: Install the Studio renderer
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends ffmpeg fonts-dejavu-core libgl1 libegl1 libfontconfig1
+          bash scripts/setup-studio.sh
+      - name: Render and verify the MP4
+        env:
+          GREETING: ${{ inputs.greeting }}
+        run: |
+          .venv/bin/python examples/hello-world/render.py --text="$GREETING" --output out/greeting.mp4
+          .venv/bin/python skills/cinetic-studio/scripts/review.py out/greeting.mp4 \
+            --fps 60 --size 1920x1080 --seconds 10 --web --strict-cadence --max-peak -1 --out out/review
+      - uses: actions/upload-artifact@v7
+        with:
+          path: out/greeting.mp4
+          if-no-files-found: error
+          archive: false
