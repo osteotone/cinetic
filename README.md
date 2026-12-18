@@ -21,6 +21,12 @@ This one-minute showcase was made with Studio. The clips are examples of films y
   <a href="docs/studio.md">Field guide</a>
 </p>
 
+## Use this checkout in Codex
+
+Open this repository in Codex and ask for a video in plain English. The repository skill points to the bundled Studio folder. Try “Use $cinetic-studio to make a 10-second paper-plane greeting that says Good Morning.”
+
+[Download Hello World](https://raw.githubusercontent.com/osteotone/cinetic/media/hello-world.mp4) · [Change the greeting or set up a local render](examples/hello-world)
+
 ## Install Studio
 
 Choose one installation method. For the standalone skill, run this in your terminal.
